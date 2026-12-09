@@ -56,8 +56,6 @@ void Campaign::displayCampaign() const {
 
 
 
-
-
 Campaign::~Campaign()
 {
 
