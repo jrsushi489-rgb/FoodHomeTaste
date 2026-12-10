@@ -1,11 +1,6 @@
 #ifndef CUSTOMER_H
 #define CUSTOMER_H
 
-
-class Customer{
-    #ifndef CUSTOMER_H
-#define CUSTOMER_H
-
 #include "User.h"
 #include <string>
 using namespace std;
@@ -37,7 +32,3 @@ public:
 };
 
 #endif
-
-};
-
-#endif // CUSTOMER_H
