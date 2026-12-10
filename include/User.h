@@ -4,35 +4,30 @@
 #include <string>
 using namespace std;
 
-class User{
+class User {
 protected:
     int userId;
     string name;
     string area;
-private:
     static int totalUsers;
-
-
 
 public:
     User();
-    User(int id, string Name, string Area);
+    User(int id, string n, string a);
     virtual ~User();
 
-    virtual void displayInfo() const = 0;
-    virtual string getRole() const = 0;
-
-    int getuserId const;
-    string getname const;
-    string getarea const;
+    int getUserId() const;
+    string getName() const;
+    string getArea() const;
 
     void setUserId(int id);
     void setName(string n);
     void setArea(string a);
 
-    static int gettotalUsers();
+    static int getTotalUsers();
 
-
+    virtual void displayInfo() const = 0;
+    virtual string getRole() const = 0;
 };
 
 #endif

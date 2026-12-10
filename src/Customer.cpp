@@ -43,17 +43,18 @@ string Customer::getRole() const {
 }
 
 void Customer::displayInfo() const {
-    cout << "ID: " << userId
-         << " | Name: " << name
-         << " | Area: " << area
-         << " | Role: " << getRole()
-         << " | Orders: " << ordersPlaced
-         << " | Points: " << loyaltyPoints
-         << " | Total Spent: " << totalSpentEGP << " EGP" << endl;
+    cout << " ID : " << userId<<endl;
+         << " Name : " << name<<endl;
+         << " Area : " << area<<endl;
+         << " Role : " << getRole()<<endl;
+         << " Orders : " << ordersPlaced<<endl;
+         << " Points : " << loyaltyPoints<<endl;
+         << " Total Spent : " << totalSpentEGP << " EGP" << endl;
 }
 
 int Customer::calculatePoints(double amount) const {
-    return static_cast<int>(amount / 10.0);
+    int points = amount / 10;
+    return points
 }
 
 void Customer::recordOrder(double amount) {
@@ -66,5 +67,6 @@ double Customer::getAverageSpend() const {
     if (ordersPlaced == 0) {
         return 0.0;
     }
-    return totalSpentEGP / ordersPlaced;
-}
+    else {
+        return totalSpentEGP / ordersPlaced;
+    }
