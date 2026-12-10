@@ -1,6 +1,4 @@
 #include "DeliveryDetails.h"
-#include <sstream>
-#include <iomanip>
 using namespace std;
 
 DeliveryDetails::DeliveryDetails() {
@@ -44,7 +42,9 @@ bool DeliveryDetails::isValid() const {
         area == "Sheikh Zayed" || area == "Heliopolis") {
         return true;
     }
-    return false;
+    else {
+        return false;
+    }
 }
 
 bool DeliveryDetails::operator==(const DeliveryDetails& other) const {
@@ -55,8 +55,5 @@ bool DeliveryDetails::operator==(const DeliveryDetails& other) const {
 }
 
 string DeliveryDetails::toString() const {
-    ostringstream oss;
-    oss << area << ", " << weatherToString(weather) << ", "
-        << fixed << setprecision(1) << deliveryTimeMin << " min";
-    return oss.str();
+    return area + ", " + weatherToString(weather) + ", " + to_string(deliveryTimeMin) + " min";
 }
