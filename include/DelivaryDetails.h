@@ -1,16 +1,31 @@
-#ifndef DELIVARYDETAILS_H
-#define DELIVARYDETAILS_H
+#ifndef DELIVERYDETAILS_H
+#define DELIVERYDETAILS_H
 
+#include <string>
+#include "Enums.h"
+using namespace std;
 
-class DelivaryDetails
-{
-    public:
-        DelivaryDetails();
-        virtual ~DelivaryDetails();
+class DeliveryDetails {
+private:
+    string area;
+    WeatherCondition weather;
+    double deliveryTimeMin;
 
-    protected:
+public:
+    DeliveryDetails();
+    DeliveryDetails(string a, WeatherCondition w, double timeMin);
 
-    private:
+    string getArea() const;
+    WeatherCondition getWeather() const;
+    double getDeliveryTimeMin() const;
+
+    void setArea(string a);
+    void setWeather(WeatherCondition w);
+    void setDeliveryTimeMin(double timeMin);
+
+    bool isValid() const;
+    bool operator==(const DeliveryDetails& other) const;
+    string toString() const;
 };
 
-#endif // DELIVARYDETAILS_H
+#endif
