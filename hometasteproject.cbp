@@ -34,27 +34,24 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="Chef.cpp" />
-		<Unit filename="Chef.h" />
-		<Unit filename="Enums.h" />
-		<Unit filename="HomeTasteSystem.cpp" />
-		<Unit filename="HomeTasteSystem.h" />
-		<Unit filename="Order.cpp" />
-		<Unit filename="Order.h" />
 		<Unit filename="include/Campaign.h" />
 		<Unit filename="include/Chef.h" />
 		<Unit filename="include/Customer.h" />
-		<Unit filename="include/DelivaryDetails.h" />
+		<Unit filename="include/DeliveryDetails.h" />
+		<Unit filename="include/Enums.h" />
+		<Unit filename="include/HomeTasteSystem.h" />
+		<Unit filename="include/Order.h" />
 		<Unit filename="include/User.h" />
 		<Unit filename="include/VipCustomer.h" />
-		<Unit filename="main.cpp" />
 		<Unit filename="src/Campaign.cpp" />
 		<Unit filename="src/Chef.cpp" />
 		<Unit filename="src/Customer.cpp" />
-		<Unit filename="src/DelivaryDetails.cpp" />
+		<Unit filename="src/DeliveryDetails.cpp" />
+		<Unit filename="src/HomeTasteSystem.cpp" />
+		<Unit filename="src/main.cpp" />
+		<Unit filename="src/Order.cpp" />
 		<Unit filename="src/User.cpp" />
 		<Unit filename="src/VipCustomer.cpp" />
-		<Unit filename="src/enum.cpp" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

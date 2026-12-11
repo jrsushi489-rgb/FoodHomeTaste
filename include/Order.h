@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 #include "Enums.h"
-#include "DelivaryDetails.h"
+#include "DeliveryDetails.h"
 #include "Customer.h"
 #include "Campaign.h"
 

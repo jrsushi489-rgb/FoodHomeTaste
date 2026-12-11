@@ -1,7 +1,7 @@
 #ifndef CAMPAIGN_H
 #define CAMPAIGN_H
 #include <string>
-#include "../Enums.h"
+#include "Enums.h"
 using namespace std;
 
 class Campaign{

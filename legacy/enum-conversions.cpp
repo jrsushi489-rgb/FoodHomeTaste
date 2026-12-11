@@ -1,4 +1,4 @@
-#include "../Enums.h"
+#include "../include/Enums.h"
 using namespace std;
 
 string WeatherToString(WeatherCondition w) {
