@@ -1,33 +1,33 @@
 #include "Chef.h"
 #include "Order.h"
 #include <iostream>
-
+using namespace std;
 
 Chef::Chef()
 {
-    chefId =0;
+    chefId = 0;
     name = "";
-    specialty =  FoodCategory::KOSHARI;
+    specialty = FoodCategory::KOSHARI;
     completedOrders = 0;
     cumulativeRating = 0.0;
-    totalEarningsEGP =0.0;
-    orderBook = new Order*[orderCapacity];
+    totalEarningsEGP = 0.0;
+    orderCapacity = 2;
     orderCount = 0;
-    orderCapacity =2;
+    orderBook = new Order*[orderCapacity];
 }
-Chef::Chef(int id,string n,FoodCategory spec)
+
+Chef::Chef(int id, string n, FoodCategory spec)
 {
     chefId = id;
-    name =n;
+    name = n;
     specialty = spec;
     completedOrders = 0;
     cumulativeRating = 0.0;
-    totalEarningsEGP =0.0;
-    orderBook = new Order*[orderCapacity];
+    totalEarningsEGP = 0.0;
+    orderCapacity = 2;
     orderCount = 0;
-    orderCapacity =2;
+    orderBook = new Order*[orderCapacity];
 }
-
 
 Chef::Chef(const Chef& other)
 {
@@ -47,10 +47,9 @@ Chef::Chef(const Chef& other)
     }
 }
 
-
 Chef& Chef::operator=(const Chef& other)
 {
-    if (this == &other){return *this;}
+    if (this == &other) { return *this; }
 
     delete[] orderBook;
 
@@ -70,41 +69,35 @@ Chef& Chef::operator=(const Chef& other)
     return *this;
 }
 
-
 Chef::~Chef()
 {
     delete[] orderBook;
 }
 
+int Chef::getChefId() const { return chefId; }
+string Chef::getName() const { return name; }
+FoodCategory Chef::getSpecialty() const { return specialty; }
+int Chef::getCompletedOrders() const { return completedOrders; }
+double Chef::getCumulativeRating() const { return cumulativeRating; }
+double Chef::getTotalEarningsEGP() const { return totalEarningsEGP; }
+int Chef::getOrderCount() const { return orderCount; }
+int Chef::getOrderCapacity() const { return orderCapacity; }
 
-
-int Chef::getChefid()const{return chefId;}
-string Chef::getName()const{return name;}
-FoodCategory Chef::getSpecialty()const{return specialty;}
-int Chef::getCompleteOrders()const{return completeOrders;}
-double Chef::getCumulativeRating()const{return cumulativeRating;}
-double Chef::getTotalEarningsEGP()const{return totalEarningsEGP;}
-int Chef::getOrderCount()const{return orderCount;}
-int Chef::getOrderCapacity()const{return orderCapacity;}
-
-void Chef::setName(string n){name = n;}
-void Chef::setSpecialty(FoodCategory spec){specialty = spec;}
-
+void Chef::setName(string n) { name = n; }
+void Chef::setSpecialty(FoodCategory spec) { specialty = spec; }
 
 bool Chef::addOrder(Order* o) {
     if (o == nullptr) {
         return false;
     }
 
-
-for (int i = 0; i < orderCount; i++) {
+    for (int i = 0; i < orderCount; i++) {
         if (orderBook[i] == o) {
             return false;
         }
     }
 
-
-if (orderCount == orderCapacity) {
+    if (orderCount == orderCapacity) {
         orderCapacity = orderCapacity * 2;
         Order** bigger = new Order*[orderCapacity];
         for (int i = 0; i < orderCount; i++) {
@@ -134,20 +127,24 @@ bool Chef::removeOrder(Order* o) {
     return false;
 }
 
+Chef& Chef::operator+=(Order* o) {
+    addOrder(o);
+    return *this;
+}
+
 Chef& Chef::operator-=(Order* o) {
     removeOrder(o);
     return *this;
 }
 
-
 void Chef::recordDelivery(double netAmount, double rating)
 {
-    completedOrders +=1;
+    completedOrders += 1;
     totalEarningsEGP = netAmount + totalEarningsEGP;
     cumulativeRating = rating + cumulativeRating;
 }
 
-double getAverageRating() const
+double Chef::getAverageRating() const
 {
     if (completedOrders == 0)
     {
@@ -156,15 +153,14 @@ double getAverageRating() const
     return cumulativeRating / completedOrders;
 }
 
-
-void displayChef() const
+void Chef::displayChef() const
 {
     cout << *this << endl;
 }
 
 ostream& operator<<(ostream& out, const Chef& c) {
-    out << "Chef " << c.chefId << " | Name: " << c.name<< " | Specialty: " << categoryToString(c.specialty)
-        << " | Average rating: " << c.getAverageRating()<< " | Earnings: " << c.totalEarningsEGP << " EGP | Orders: ";
+    out << "Chef " << c.chefId << " | Name: " << c.name << " | Specialty: " << categoryToString(c.specialty)
+        << " | Average rating: " << c.getAverageRating() << " | Earnings: " << c.totalEarningsEGP << " EGP | Orders: ";
     if (c.orderCount == 0) {
         out << "none";
     }

@@ -31,14 +31,14 @@ string VipCustomer::getRole() const {
 }
 
 void VipCustomer::displayInfo() const {
-    cout << "ID: " << userId<<endl;
-         << " Name: " << name<<endl;
-         << " Area: " << area<<endl;
-         << " Role: " << getRole()<<endl;
-         << " Orders: " << getOrdersPlaced()<<endl;
-         << " Points: " << getLoyaltyPoints()<<endl;
-         << " Total Spent: " << getTotalSpentEGP() << " EGP"<<endl;
-         << " Cashback: " << cashbackEGP << " EGP" << endl;
+    cout<< "ID: " << userId<<endl;
+    cout<< " Name: " << name<<endl;
+    cout<< " Area: " << area<<endl;
+    cout<< " Role: " << getRole()<<endl;
+    cout<< " Orders: " << getOrdersPlaced()<<endl;
+    cout<< " Points: " << getLoyaltyPoints()<<endl;
+    cout<< " Total Spent: " << getTotalSpentEGP() << " EGP"<<endl;
+    cout<< " Cashback: " << cashbackEGP << " EGP" << endl;
 }
 
 int VipCustomer::calculatePoints(double amount) const {

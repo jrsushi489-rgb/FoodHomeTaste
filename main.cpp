@@ -1,9 +1,7 @@
-#include <iostream>
+#include "HomeTasteSystem.h"
 
-using namespace std;
-
-int main()
-{
-    cout << "Hello world!" << endl;
+int main() {
+    HomeTasteSystem system;
+    system.run();
     return 0;
 }

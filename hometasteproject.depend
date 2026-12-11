@@ -1,0 +1,90 @@
+# depslib dependency file v1.0
+1796983215 source:c:\users\lenovo\onedrive\desktop\foodcategory\main.cpp
+	"HomeTasteSystem.h"
+
+1796910634 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\chef.cpp
+	"Chef.h"
+
+1796983483 c:\users\lenovo\onedrive\desktop\foodcategory\include\chef.h
+	"../Enums.h"
+	<iostream>
+	<string>
+
+1796903794 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\user.cpp
+	"User.h"
+
+1796903309 c:\users\lenovo\onedrive\desktop\foodcategory\include\user.h
+	<string>
+
+1796983483 c:\users\lenovo\onedrive\desktop\foodcategory\enums.h
+	<string>
+
+1796983335 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\vipcustomer.cpp
+	"VipCustomer.h"
+	<iostream>
+
+1796905684 c:\users\lenovo\onedrive\desktop\foodcategory\include\vipcustomer.h
+	"Customer.h"
+	<string>
+
+1796900445 c:\users\lenovo\onedrive\desktop\foodcategory\include\customer.h
+	"User.h"
+	<string>
+
+1796983055 source:c:\users\lenovo\onedrive\desktop\foodcategory\order.cpp
+	<iostream>
+	"Order.h"
+	"Chef.h"
+
+1796983483 c:\users\lenovo\onedrive\desktop\foodcategory\order.h
+	<iostream>
+	<string>
+	"Enums.h"
+	"DelivaryDetails.h"
+	"Customer.h"
+	"Campaign.h"
+
+1796983483 c:\users\lenovo\onedrive\desktop\foodcategory\include\delivarydetails.h
+	<string>
+	"../Enums.h"
+
+1796983570 c:\users\lenovo\onedrive\desktop\foodcategory\include\campaign.h
+	<string>
+	"../Enums.h"
+
+1796983570 c:\users\lenovo\onedrive\desktop\foodcategory\chef.h
+	"Enums.h"
+	<iostream>
+	<string>
+
+1796983483 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\delivarydetails.cpp
+	"DelivaryDetails.h"
+
+1796983003 source:c:\users\lenovo\onedrive\desktop\foodcategory\chef.cpp
+	"Chef.h"
+	"Order.h"
+	<iostream>
+
+1796983171 source:c:\users\lenovo\onedrive\desktop\foodcategory\hometastesystem.cpp
+	<iostream>
+	"HomeTasteSystem.h"
+
+1796983080 c:\users\lenovo\onedrive\desktop\foodcategory\hometastesystem.h
+	"Customer.h"
+	"Campaign.h"
+	"Chef.h"
+	"Order.h"
+	"Enums.h"
+	"VipCustomer.h"
+	"User.h"
+	<string>
+	<iostream>
+
+1796983570 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\campaign.cpp
+	"Campaign.h"
+	<iostream>
+
+1796983570 source:c:\users\lenovo\onedrive\desktop\foodcategory\src\customer.cpp
+	"Customer.h"
+	<iostream>
+

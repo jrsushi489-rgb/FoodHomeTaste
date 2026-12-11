@@ -10,53 +10,53 @@ enum class FoodCategory { KOSHARI, MAHSHI, SEAFOOD };
 enum class CampaignType { NONE, RAMADAN, EID, WEEKEND };
 enum class OrderStatus { PENDING, DELIVERED, CANCELLED };
 
-string weatherToString(WeatherCondition w) {
+inline string weatherToString(WeatherCondition w) {
     if (w == WeatherCondition::CLEAR) return "CLEAR";
     if (w == WeatherCondition::HOT) return "HOT";
     if (w == WeatherCondition::DUSTY) return "DUSTY";
     return "CLEAR";
 }
 
-WeatherCondition stringToWeather(const string& s) {
+inline WeatherCondition stringToWeather(const string& s) {
     if (s == "CLEAR") return WeatherCondition::CLEAR;
     if (s == "HOT") return WeatherCondition::HOT;
     if (s == "DUSTY") return WeatherCondition::DUSTY;
     return WeatherCondition::CLEAR;
 }
 
-string categoryToString(FoodCategory c) {
+inline string categoryToString(FoodCategory c) {
     if (c == FoodCategory::KOSHARI) return "KOSHARI";
     if (c == FoodCategory::MAHSHI) return "MAHSHI";
     return "SEAFOOD";
 }
 
-FoodCategory stringToCategory(const string& s) {
+inline FoodCategory stringToCategory(const string& s) {
     if (s == "KOSHARI") return FoodCategory::KOSHARI;
     if (s == "MAHSHI") return FoodCategory::MAHSHI;
     return FoodCategory::SEAFOOD;
 }
 
-string campaignTypeToString(CampaignType t) {
+inline string campaignTypeToString(CampaignType t) {
     if (t == CampaignType::NONE) return "NONE";
     if (t == CampaignType::RAMADAN) return "RAMADAN";
     if (t == CampaignType::EID) return "EID";
     return "WEEKEND";
 }
 
-CampaignType stringToCampaignType(const string& s) {
+inline CampaignType stringToCampaignType(const string& s) {
     if (s == "NONE") return CampaignType::NONE;
     if (s == "RAMADAN") return CampaignType::RAMADAN;
     if (s == "EID") return CampaignType::EID;
     return CampaignType::WEEKEND;
 }
 
-string statusToString(OrderStatus st) {
+inline string statusToString(OrderStatus st) {
     if (st == OrderStatus::PENDING) return "PENDING";
     if (st == OrderStatus::DELIVERED) return "DELIVERED";
     return "CANCELLED";
 }
 
-OrderStatus stringToStatus(const string& s) {
+inline OrderStatus stringToStatus(const string& s) {
     if (s == "PENDING") return OrderStatus::PENDING;
     if (s == "DELIVERED") return OrderStatus::DELIVERED;
     return OrderStatus::CANCELLED;

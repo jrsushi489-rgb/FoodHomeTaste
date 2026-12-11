@@ -2,7 +2,7 @@
 #define DELIVERYDETAILS_H
 
 #include <string>
-#include "Enums.h"
+#include "../Enums.h"
 using namespace std;
 
 class DeliveryDetails {

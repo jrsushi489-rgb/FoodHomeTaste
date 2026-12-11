@@ -5,14 +5,13 @@
 #include "Campaign.h"
 #include "Chef.h"
 #include "Order.h"
-#include "enums.h"
+#include "Enums.h"
 #include "VipCustomer.h"
 #include "User.h"
 #include <string>
 #include <iostream>
 
 using namespace std;
-
 
 class HomeTasteSystem
 {
@@ -32,23 +31,19 @@ private:
     int nextChefId;
     int nextOrderId;
 
-    //FOR PARAMATERZIED CONSTRUCTOR
     int maxCustomers;
     int maxCampaigns;
     int maxChefs;
     int maxOrders;
 
-    //HELPER FUNCTIONS 3ASHAN NE3ML SEARCH BY ID
     Customer* findCustomerById(int id);
     Chef* findChefById(int id);
     Campaign* findCampaignById(int id);
 
-
 public:
-        HomeTasteSystem();
-        HomeTasteSystem(int custC,int campC,int chefC,int ordC)
-        ~HomeTasteSystem();
-
+    HomeTasteSystem();
+    HomeTasteSystem(int custC, int campC, int chefC, int ordC);
+    ~HomeTasteSystem();
 
     Customer* findCustomer(const string& name);
     Chef* findChef(const string& name);
@@ -66,6 +61,7 @@ public:
     void viewOrders();
     void displayAllCustomers() const;
 
+    void run();
 };
 
 #endif

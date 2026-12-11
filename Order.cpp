@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Order.h"
 #include "Chef.h"
-
+using namespace std;
 
 int Order::totalOrders = 0;
 
@@ -19,7 +19,7 @@ Order::Order()
     totalOrders++;
 }
 
-Order::Order(int id,Customer* cus,Chef* ch,Campaign* camp,DeliveryDetails det,FoodCategory category,double value,double discount)
+Order::Order(int id, Customer* cus, Chef* ch, Campaign* camp, DeliveryDetails det, FoodCategory category, double value, double discount)
 {
     orderId = id;
     customer = cus;
@@ -34,65 +34,58 @@ Order::Order(int id,Customer* cus,Chef* ch,Campaign* camp,DeliveryDetails det,Fo
     totalOrders++;
 }
 
-int Order::getOrderId() const {return orderId;}
-double Order::getCustomerRating() const {return customerRating;}
-OrderStatus Order::getStatus() const {return status;}
+int Order::getOrderId() const { return orderId; }
+double Order::getCustomerRating() const { return customerRating; }
+OrderStatus Order::getStatus() const { return status; }
 
+Customer* Order::getCustomer() const { return customer; }
+void Order::setCustomer(Customer* cus) { customer = cus; }
 
-Customer* Order::getCustomer() const {return customer;}
-void Order::setCustomer(Customer* cus){Customer = cus;}
+Chef* Order::getChef() const { return chef; }
+void Order::setChef(Chef* ch) { chef = ch; }
 
-Chef* Order::getChef()const {return chef;}
-void Order::setChef(Chef* ch) {chef = ch}
+Campaign* Order::getCampaign() const { return campaign; }
+void Order::setCampaign(Campaign* camp) { campaign = camp; }
 
-Campaign* Order::getCampaign()const {return campaign;}
-void Order::setCampaign(Campaign* camp){campaign = camp;}
+DeliveryDetails Order::getDetails() const { return details; }
+void Order::setDetails(DeliveryDetails det) { details = det; }
 
-DeliveryDetails Order::getDetails()const{return details;}
-void Order::setDetails(DeliveryDetails det){details = det;}
+FoodCategory Order::getCategory() const { return foodCategory; }
+void Order::setCategory(FoodCategory cat) { foodCategory = cat; }
 
-FoodCategory Order::getCategory()const {return foodCategory;}
-void Order::setCategory(FoodCategory cat){foodCategory = cat;}
+double Order::getOrderValue() const { return orderValueEGP; }
+void Order::setOrderValue(double value) { orderValueEGP = value; }
 
-double Order::getOrderValue()const{return orderValueEGP;}
-void Order::setOrderValue(double value){orderValueEGP = value;}
-
-double Order::getDiscountPercent() const{return discountPercent;}
-void Order::setDiscountPercent(double discount){discountPercent = discount;}
-
-
+double Order::getDiscountPercent() const { return discountPercent; }
+void Order::setDiscountPercent(double discount) { discountPercent = discount; }
 
 double Order::calculateDiscountAmount() const
 {
     return orderValueEGP * discountPercent / 100;
 }
 
-
 double Order::calculateFinalValue() const
 {
     return orderValueEGP - calculateDiscountAmount();
 }
 
-
-
 void Order::markDelivered(double rating, double deliveryTimeMin)
+{
+    if (status != OrderStatus::PENDING) { return; }
+
+    customerRating = rating;
+    details.setDeliveryTimeMin(deliveryTimeMin);
+    status = OrderStatus::DELIVERED;
+}
+
+void Order::cancel()
+{
+    if (status != OrderStatus::PENDING)
     {
-        if (status != OrderStatus::PENDING) {return;}
-
-            customerRating = rating;
-            details.setDeliveryTimeMin(deliveryTimeMin);
-            status = OrderStatus::DELIVERED;
+        return;
     }
-
-    void Order::cancel()
-    {
-        if(status != OrderStatus::PENDING)
-        {
-            return;
-        }
-            status = OrderStatus::CANCELLED;
-    }
-
+    status = OrderStatus::CANCELLED;
+}
 
 bool Order::operator==(const Order& other) const
 {
@@ -103,9 +96,6 @@ bool Order::operator>(const Order& other) const
 {
     return calculateFinalValue() > other.calculateFinalValue();
 }
-
-
-
 
 ostream& operator<<(ostream& out, const Order& o) {
     out << "Order " << o.orderId << " | Customer: ";

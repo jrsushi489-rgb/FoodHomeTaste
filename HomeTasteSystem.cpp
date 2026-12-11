@@ -1,9 +1,7 @@
-// HomeTasteSystem.cpp
 #include <iostream>
 #include "HomeTasteSystem.h"
+using namespace std;
 
-// reads a whole number from the keyboard
-// returns false (and cleans the input) if the user typed something else
 bool readInt(int& number) {
     cin >> number;
     if (cin.fail()) {
@@ -15,7 +13,6 @@ bool readInt(int& number) {
     return true;
 }
 
-// same as readInt, but for numbers with decimals
 bool readDouble(double& number) {
     cin >> number;
     if (cin.fail()) {
@@ -27,20 +24,14 @@ bool readDouble(double& number) {
     return true;
 }
 
-// takes a User pointer, so the correct displayInfo() runs
-// (the Customer version or the VipCustomer version)
 void showUser(const User* u) {
     u->displayInfo();
 }
 
-// default constructor: uses the sizes from the project
 HomeTasteSystem::HomeTasteSystem() : HomeTasteSystem(1000, 50, 100, 5000) {
 }
 
-// parameterized constructor: the sizes are given
 HomeTasteSystem::HomeTasteSystem(int custC, int campC, int chefC, int ordC) {
-    // wrong sizes are replaced by the normal ones
-    // (campaigns need at least 4 places for the 4 default campaigns)
     if (custC < 1) custC = 1000;
     if (campC < 4) campC = 50;
     if (chefC < 1) chefC = 100;
@@ -66,7 +57,6 @@ HomeTasteSystem::HomeTasteSystem(int custC, int campC, int chefC, int ordC) {
     nextChefId = 1;
     nextOrderId = 1;
 
-    // the 4 default campaigns, one for each CampaignType
     campaigns[campaignCount] = new Campaign(nextCampaignId, "None", CampaignType::NONE, 0);
     campaignCount++;
     nextCampaignId++;
@@ -84,8 +74,6 @@ HomeTasteSystem::HomeTasteSystem(int custC, int campC, int chefC, int ordC) {
     nextCampaignId++;
 }
 
-// the controller owns every object, so it deletes every object
-// and then deletes its arrays
 HomeTasteSystem::~HomeTasteSystem() {
     for (int i = 0; i < customerCount; i++) {
         delete customers[i];
@@ -104,8 +92,6 @@ HomeTasteSystem::~HomeTasteSystem() {
     delete[] chefs;
     delete[] orders;
 }
-
-// ---------- finders ----------
 
 Customer* HomeTasteSystem::findCustomer(const string& name) {
     for (int i = 0; i < customerCount; i++) {
@@ -170,9 +156,6 @@ Campaign* HomeTasteSystem::findCampaignById(int id) {
     return nullptr;
 }
 
-// ---------- menu actions ----------
-
-// menu 1
 void HomeTasteSystem::registerCustomer() {
     if (customerCount >= maxCustomers) {
         cout << "System full: no more customers can be registered." << endl;
@@ -189,7 +172,7 @@ void HomeTasteSystem::registerCustomer() {
         cout << "Error: the name cannot be empty." << endl;
         return;
     }
-    if (findCustomer(name) != nullptr) {          // R1
+    if (findCustomer(name) != nullptr) {
         cout << "Error: a customer with this name already exists." << endl;
         return;
     }
@@ -207,7 +190,6 @@ void HomeTasteSystem::registerCustomer() {
         return;
     }
 
-    // everything is correct, now create the customer
     if (type == 1) {
         customers[customerCount] = new Customer(nextCustomerId, name, area);
     } else {
@@ -219,7 +201,6 @@ void HomeTasteSystem::registerCustomer() {
     nextCustomerId++;
 }
 
-// menu 2
 void HomeTasteSystem::registerChef() {
     if (chefCount >= maxChefs) {
         cout << "System full: no more chefs can be registered." << endl;
@@ -235,7 +216,7 @@ void HomeTasteSystem::registerChef() {
         cout << "Error: the name cannot be empty." << endl;
         return;
     }
-    if (findChef(name) != nullptr) {              // R1
+    if (findChef(name) != nullptr) {
         cout << "Error: a chef with this name already exists." << endl;
         return;
     }
@@ -253,7 +234,6 @@ void HomeTasteSystem::registerChef() {
     nextChefId++;
 }
 
-// menu 3
 void HomeTasteSystem::placeOrder() {
     if (orderCount >= maxOrders) {
         cout << "System full: no more orders can be created." << endl;
@@ -305,7 +285,7 @@ void HomeTasteSystem::placeOrder() {
     cout << "Delivery area (Dokki, New Cairo, Shubra, Sheikh Zayed, Heliopolis): ";
     getline(cin, area);
     DeliveryDetails details(area, WeatherCondition::CLEAR, 0);
-    if (!details.isValid()) {                     // R4
+    if (!details.isValid()) {
         cout << "Error: this is not one of the known areas." << endl;
         return;
     }
@@ -329,7 +309,7 @@ void HomeTasteSystem::placeOrder() {
         cout << "Error: please enter a number." << endl;
         return;
     }
-    if (value <= 0) {                             // R2
+    if (value <= 0) {
         cout << "Error: the order value must be greater than zero." << endl;
         return;
     }
@@ -339,27 +319,25 @@ void HomeTasteSystem::placeOrder() {
         cout << "Error: please enter a number." << endl;
         return;
     }
-    if (discount == -1) {                         // R3
+    if (discount == -1) {
         discount = campaign->getDefaultDiscountPercent();
     } else if (discount < 0 || discount > 100) {
         cout << "Error: the discount must be from 0 to 100." << endl;
         return;
     }
 
-    // all checks passed, now create the order
     Order* order = new Order(nextOrderId, customer, chef, campaign, details,
                              category, value, discount);
     orders[orderCount] = order;
     orderCount++;
     nextOrderId++;
 
-    (*chef) += order;                             // R9: put it in the chef's book
+    (*chef) += order;
 
     cout << "Order placed:" << endl;
     cout << *order << endl;
 }
 
-// menu 4
 void HomeTasteSystem::deliverOrder() {
     int id;
     double time;
@@ -375,7 +353,7 @@ void HomeTasteSystem::deliverOrder() {
         cout << "Order not found." << endl;
         return;
     }
-    if (order->getStatus() != OrderStatus::PENDING) {          // R5
+    if (order->getStatus() != OrderStatus::PENDING) {
         cout << "Error: only a PENDING order can be delivered (this one is "
              << statusToString(order->getStatus()) << ")." << endl;
         return;
@@ -386,7 +364,7 @@ void HomeTasteSystem::deliverOrder() {
         cout << "Error: please enter a number." << endl;
         return;
     }
-    if (time <= 0) {                                           // R4
+    if (time <= 0) {
         cout << "Error: the delivery time must be greater than zero." << endl;
         return;
     }
@@ -396,12 +374,11 @@ void HomeTasteSystem::deliverOrder() {
         cout << "Error: please enter a number." << endl;
         return;
     }
-    if (rating < 1.0 || rating > 5.0) {                        // R4
+    if (rating < 1.0 || rating > 5.0) {
         cout << "Error: the rating must be from 1.0 to 5.0." << endl;
         return;
     }
 
-    // all checks passed: now change the data, exactly once (R6)
     double finalValue = order->calculateFinalValue();
     order->markDelivered(rating, time);
     order->getChef()->recordDelivery(finalValue, rating);
@@ -412,7 +389,6 @@ void HomeTasteSystem::deliverOrder() {
     order->getCustomer()->displayInfo();
 }
 
-// menu 5
 void HomeTasteSystem::cancelOrder() {
     int id;
 
@@ -426,7 +402,7 @@ void HomeTasteSystem::cancelOrder() {
         cout << "Order not found." << endl;
         return;
     }
-    if (order->getStatus() != OrderStatus::PENDING) {          // R5
+    if (order->getStatus() != OrderStatus::PENDING) {
         cout << "Error: only a PENDING order can be cancelled (this one is "
              << statusToString(order->getStatus()) << ")." << endl;
         return;
@@ -434,13 +410,12 @@ void HomeTasteSystem::cancelOrder() {
 
     order->cancel();
     Chef* chef = order->getChef();
-    (*chef) -= order;                                          // R9
+    (*chef) -= order;
 
     cout << "Order cancelled:" << endl;
     cout << *order << endl;
 }
 
-// menu 6
 void HomeTasteSystem::compareOrders() {
     int id1;
     int id2;
@@ -479,14 +454,12 @@ void HomeTasteSystem::compareOrders() {
     }
 }
 
-// menu 7
 void HomeTasteSystem::viewCampaigns() {
     for (int i = 0; i < campaignCount; i++) {
         campaigns[i]->displayCampaign();
     }
 }
 
-// menu 8
 void HomeTasteSystem::viewChefs() {
     if (chefCount == 0) {
         cout << "There are no chefs yet." << endl;
@@ -497,7 +470,6 @@ void HomeTasteSystem::viewChefs() {
     }
 }
 
-// menu 9
 void HomeTasteSystem::viewOrders() {
     if (orderCount == 0) {
         cout << "There are no orders yet." << endl;
@@ -508,7 +480,6 @@ void HomeTasteSystem::viewOrders() {
     }
 }
 
-// menu 10
 void HomeTasteSystem::displayAllCustomers() const {
     if (customerCount == 0) {
         cout << "There are no customers yet." << endl;
@@ -516,5 +487,45 @@ void HomeTasteSystem::displayAllCustomers() const {
     }
     for (int i = 0; i < customerCount; i++) {
         showUser(customers[i]);
+    }
+}
+
+void HomeTasteSystem::run() {
+    int choice = 0;
+    while (choice != 11) {
+        cout << "\n===== HomeTaste Egypt Menu =====" << endl;
+        cout << "1. Register Customer" << endl;
+        cout << "2. Register Chef" << endl;
+        cout << "3. Place New Order" << endl;
+        cout << "4. Deliver an Order" << endl;
+        cout << "5. Cancel an Order" << endl;
+        cout << "6. Compare Two Orders" << endl;
+        cout << "7. View Campaigns" << endl;
+        cout << "8. View Chefs" << endl;
+        cout << "9. View Orders" << endl;
+        cout << "10. View All Customers" << endl;
+        cout << "11. Exit" << endl;
+        cout << "Enter choice: ";
+
+        if (!readInt(choice)) {
+            choice = 0;
+            cout << "Invalid input. Please enter a number from 1 to 11." << endl;
+            continue;
+        }
+
+        switch (choice) {
+            case 1: registerCustomer(); break;
+            case 2: registerChef(); break;
+            case 3: placeOrder(); break;
+            case 4: deliverOrder(); break;
+            case 5: cancelOrder(); break;
+            case 6: compareOrders(); break;
+            case 7: viewCampaigns(); break;
+            case 8: viewChefs(); break;
+            case 9: viewOrders(); break;
+            case 10: displayAllCustomers(); break;
+            case 11: cout << "Exiting HomeTaste Egypt. Goodbye!" << endl; break;
+            default: cout << "Invalid choice. Please choose from 1 to 11." << endl; break;
+        }
     }
 }

@@ -7,6 +7,8 @@
 
 
 
+class Order;
+
 class Chef
 {
 private:
@@ -29,10 +31,10 @@ public:
     ~Chef();
 
 
-int getChefid()const;
+int getChefId()const;
 string getName()const;
 FoodCategory getSpecialty()const;
-int getCompleteOrders()const;
+int getCompletedOrders()const;
 double getCumulativeRating()const;
 double getTotalEarningsEGP()const;
 int getOrderCount()const;

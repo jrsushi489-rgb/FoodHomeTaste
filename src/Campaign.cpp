@@ -1,4 +1,5 @@
 #include "Campaign.h"
+#include <iostream>
 
 
 // def constractor
@@ -43,13 +44,13 @@ void Campaign::setType(CampaignType t) {
 }
 void Campaign::setDefaultDiscountPercent(double d) {
     if (d >= 0 && d <= 100 ){
-        defaultDiscountPrecent = d;
+        defaultDiscountPercent = d;
     }
 }
 void Campaign::displayCampaign() const {
     cout << " ID: " << campaignId <<endl
-         << " Name: " << name<<endl;
-         << " Type: " << campaignTypeToString(type)<<endl;
+         << " Name: " << name << endl
+         << " Type: " << campaignTypeToString(type) << endl
          << " Discount: " << defaultDiscountPercent << "%" << endl;
 }
 

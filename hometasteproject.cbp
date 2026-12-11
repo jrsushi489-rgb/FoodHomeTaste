@@ -34,7 +34,13 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="Chef.cpp" />
+		<Unit filename="Chef.h" />
 		<Unit filename="Enums.h" />
+		<Unit filename="HomeTasteSystem.cpp" />
+		<Unit filename="HomeTasteSystem.h" />
+		<Unit filename="Order.cpp" />
+		<Unit filename="Order.h" />
 		<Unit filename="include/Campaign.h" />
 		<Unit filename="include/Chef.h" />
 		<Unit filename="include/Customer.h" />
